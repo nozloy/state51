@@ -16,12 +16,15 @@ ENV NODE_ENV=production \
 	NEXT_TELEMETRY_DISABLED=1
 
 ARG NEXT_PUBLIC_YANDEX_METRICA_ID
+ARG NEXT_PUBLIC_SALON_HOURS
 ENV NEXT_PUBLIC_YANDEX_METRICA_ID=${NEXT_PUBLIC_YANDEX_METRICA_ID}
+ENV NEXT_PUBLIC_SALON_HOURS=${NEXT_PUBLIC_SALON_HOURS}
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run lint
 RUN npm run build
+RUN --network=none npm run test:security
 
 FROM ${NODE_IMAGE} AS runner
 WORKDIR /app

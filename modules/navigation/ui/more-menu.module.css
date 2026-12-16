@@ -32,7 +32,6 @@
 .sectionTitle { font-family: var(--font-display), sans-serif; font-size: 17px; text-transform: uppercase; letter-spacing: 0.08em; }
 .contactGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; margin-top: 8px; }
 .address { display: flex; align-items: center; gap: 8px; margin-top: 18px; border-top: 1px solid var(--border); padding-top: 20px; font-size: 13px; }
-.address > svg { width: 17px; height: 17px; color: var(--primary); }
 .legal { margin-top: 16px; gap: 12px; font-size: 11px; }
 
 @media (max-width: 479px) {

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { LegalDocLinks } from '@/modules/legal/ui/legal-doc-links'
+import { PaperPoster } from '@/components/shared/paper-poster'
+import { LegalDocLinks } from './legal-doc-links'
 
 interface LegalPageShellProps {
 	title: string
@@ -7,24 +8,17 @@ interface LegalPageShellProps {
 	children: ReactNode
 }
 
-export function LegalPageShell({
-	title,
-	description,
-	children,
-}: LegalPageShellProps) {
+export function LegalPageShell({ title, description, children }: LegalPageShellProps) {
 	return (
-		<div className='relative text-foreground flex flex-col gap-4 min-h-dvh max-w-md mx-auto mt-2 p-2 pb-24'>
-			<section className='rounded-xl border border-border bg-card px-4 py-5 shadow-md'>
-				<h1 className='text-2xl font-bold'>{title}</h1>
-				<p className='pt-2 text-sm leading-relaxed text-muted-foreground'>
-					{description}
-				</p>
-				<LegalDocLinks className='pt-3' linkClassName='text-sm text-foreground' />
-			</section>
-
-			<section className='rounded-xl border border-border bg-card px-4 py-4 text-sm leading-relaxed text-foreground shadow-md'>
+		<main className='mx-auto flex min-h-dvh max-w-2xl flex-col gap-5 px-4 py-8'>
+			<header className='flex flex-col gap-3'>
+				<h1 className='font-oswald text-3xl font-bold'>{title}</h1>
+				<p>{description}</p>
+				<LegalDocLinks className='text-sm' />
+			</header>
+			<PaperPoster className='flex flex-col gap-5 leading-relaxed [&_h2]:font-oswald [&_h2]:text-xl [&_section]:flex [&_section]:flex-col [&_section]:gap-2'>
 				{children}
-			</section>
-		</div>
+			</PaperPoster>
+		</main>
 	)
 }

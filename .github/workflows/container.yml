@@ -53,6 +53,7 @@ jobs:
           labels: ${{ steps.metadata.outputs.labels }}
           build-args: |
             NEXT_PUBLIC_YANDEX_METRICA_ID=${{ vars.NEXT_PUBLIC_YANDEX_METRICA_ID }}
+            NEXT_PUBLIC_SALON_HOURS=${{ vars.NEXT_PUBLIC_SALON_HOURS }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 

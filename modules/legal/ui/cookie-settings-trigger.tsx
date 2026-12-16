@@ -1,19 +1,12 @@
 'use client'
 
-import { COOKIE_SETTINGS_EVENT } from '@/modules/legal/content'
+import { Button } from '@/components/ui/button'
+import { openCookieSettings } from '../analytics/consent-store'
 
-interface CookieSettingsTriggerProps {
-	className?: string
-}
-
-export function CookieSettingsTrigger({ className }: CookieSettingsTriggerProps) {
+export function CookieSettingsTrigger() {
 	return (
-		<button
-			type='button'
-			onClick={() => window.dispatchEvent(new Event(COOKIE_SETTINGS_EVENT))}
-			className={className}
-		>
-			Настроить cookies
-		</button>
+		<Button type='button' className='h-10' onClick={openCookieSettings}>
+			Настроить аналитику
+		</Button>
 	)
 }

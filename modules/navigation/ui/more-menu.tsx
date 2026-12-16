@@ -1,10 +1,11 @@
 import Link from 'next/link'
-import { ArrowUpRight, ChevronRight, MapPin, Menu } from 'lucide-react'
+import { ArrowUpRight, ChevronRight, Menu } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import {
 	Sheet, SheetClose, SheetContent, SheetDescription,
 	SheetHeader, SheetTitle, SheetTrigger,
 } from '@/components/ui/sheet'
+import { OperatorDetails } from '@/modules/legal/ui/operator-details'
 import { LegalDocLinks } from '@/modules/legal/ui/legal-doc-links'
 import { additionalNavigation, contactNavigation } from '../content'
 import navigationStyles from './bottom-navigation.module.css'
@@ -51,7 +52,7 @@ export function MoreMenu({ active }: { active: boolean }) {
 						))}
 					</div>
 				</div>
-				<p className={styles.address}><MapPin aria-hidden='true' /> Царёво Village · Тукая, 14</p>
+				<div className={styles.address}><OperatorDetails /></div>
 				<LegalDocLinks className={styles.legal} />
 			</SheetContent>
 		</Sheet>

@@ -12,6 +12,7 @@
 		"start": "next start",
 		"lint": "eslint .",
 		"typecheck": "next typegen && tsc --noEmit",
+		"test:security": "node --test tests/security.test.mjs",
 		"audit": "npm audit --include=dev"
 	},
 	"dependencies": {
@@ -43,7 +44,7 @@
 	},
 	"overrides": {
 		"@typescript-eslint/typescript-estree": {
-			"minimatch": "11.0.1"
+			"minimatch": "11.0.13"
 		}
 	}
 }

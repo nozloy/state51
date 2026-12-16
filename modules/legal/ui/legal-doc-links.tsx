@@ -24,7 +24,7 @@ export function LegalDocLinks({
 					target={openInNewTab ? '_blank' : undefined}
 					rel={openInNewTab ? 'noopener noreferrer' : undefined}
 					className={cn(
-						'underline decoration-[#735844] underline-offset-2 transition hover:text-[#f1e4c9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b13a31]',
+						'underline decoration-[#735844] underline-offset-2 transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b13a31]',
 						linkClassName,
 					)}
 				>

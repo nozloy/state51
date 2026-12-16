@@ -136,19 +136,6 @@
 	}
 }
 
-@layer components {
-	.poster-trigger {
-		display: block;
-		width: 100%;
-		cursor: zoom-in;
-		text-align: left;
-	}
-	.poster-trigger:focus-visible {
-		outline: 3px solid var(--ring);
-		outline-offset: -3px;
-	}
-}
-
 @media (prefers-reduced-motion: reduce) {
 	[data-slot='dialog-content'], [data-slot='dialog-overlay'] {
 		animation: none;

@@ -1,5 +1,6 @@
-import { getPromotionCards, getServiceCards } from './service'
+import { getPromotionRows, getServiceCards } from './service'
 import { OfferGrid } from './ui/offer-grid'
+import { PromotionList } from './ui/promotion-list'
 import { SectionHeading } from './ui/section-heading'
 
 export function ServicesSection() {
@@ -23,7 +24,7 @@ export function PromotionsSection() {
 			className='flex scroll-mt-6 flex-col gap-8'
 		>
 			<SectionHeading id='promotions-title' number='02' title='Акции' />
-			<OfferGrid offers={getPromotionCards()} />
+			<PromotionList rows={getPromotionRows()} />
 		</section>
 	)
 }

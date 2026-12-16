@@ -16,7 +16,12 @@ npm ci --include=dev
 npm run dev
 ```
 
-Заполните `YC_*` в `.env` для работы YCLIENTS. Адрес: `http://localhost:3000`.
+Сайт доступен на [localhost:3000](http://localhost:3000). Для записи и входа
+используются публичные ссылки на филиал YCLIENTS из [модуля записи](modules/booking/content.ts).
+Сайт не принимает пароли и не использует ключи CRM. Создание приглашений и
+автоматические начисления приостановлены. Старые ссылки ведут на страницу
+помощи без параметров. При переходе со старой версии выполните
+[проверки оператора](docs/legal-internal-checklist.md).
 
 ## Сборка в GitHub Actions
 
@@ -24,7 +29,8 @@ Workflow [container.yml](.github/workflows/container.yml) запускается
 в `main`, для pull request в `main` и вручную через **Actions → Build and publish
 container → Run workflow**.
 
-Docker-сборка выполняет `npm ci`, ESLint и `next build` с проверкой TypeScript.
+Docker-сборка выполняет `npm ci`, ESLint, `next build` с проверкой TypeScript
+и `npm run test:security` на локальном standalone-сервере без выхода в интернет.
 Затем CI запускает production-контейнер, проверяет встроенный healthcheck, главную
 страницу и статический файл. После успешных проверок образ из `main` публикуется:
 
@@ -40,11 +46,14 @@ Pull request и ручной запуск из другой ветки толь�
 `state51` уже существует в GHCR, дайте репозиторию доступ к пакету через
 **Manage Actions access**.
 
-В **Settings → Secrets and variables → Actions → Variables** задайте repository
-variable `NEXT_PUBLIC_YANDEX_METRICA_ID`, если нужен счётчик. Пустое значение
-отключает Метрику. Next.js встраивает `NEXT_PUBLIC_*` при сборке: после изменения
-ID нужна новая сборка, а изменение переменной только в Coolify не обновит образ.
-Секреты `YC_*` для сборки в GitHub не нужны.
+Две необязательные переменные задаются в **Settings → Secrets and variables → Actions → Variables**.
+После изменения нужна пересборка образа.
+
+- `NEXT_PUBLIC_YANDEX_METRICA_ID` оставьте пустой для отключения аналитики.
+  Если указан корректный номер, после согласия учитываются только просмотры
+  главной без параметров и якорей. Вебвизор отключён.
+- В `NEXT_PUBLIC_SALON_HOURS` укажите подтверждённый график работы.
+  Иначе посетителю предложат уточнить часы по телефону.
 
 ## Деплой в Coolify
 
@@ -59,15 +68,14 @@ ID нужна новая сборка, а изменение переменно�
 | Start command | Пусто: в образе задан `node server.js` |
 | Healthcheck | Встроен в образ: `GET /api/health`, проверяется через Node.js |
 
-В **Environment Variables** задайте runtime-переменные из `.env.example`:
-`YC_PARTNER_TOKEN`, `YC_USER_TOKEN`, `YC_COMPANY_ID`, `YC_GROUP_ID`,
-`YC_ADMIN_LOGIN`, `YC_ADMIN_PASSWORD`.
+Удалите устаревшие переменные `YC_*` из окружения приложения. Отзовите
+ранее выданные ключи и сессии отдельно в YCLIENTS.
 
 В образе заданы `NODE_ENV=production`, `NEXT_TELEMETRY_DISABLED=1`,
 `HOSTNAME=0.0.0.0`, `PORT=3000`. Локальный `.env` исключён из Docker build context.
 
-Если приложение сейчас собирается из Git в Coolify, перенесите домен и
-runtime-переменные в ресурс Docker Image, отключите старый Git auto-deploy.
+Если приложение сейчас собирается из Git в Coolify, перенесите домен
+в ресурс Docker Image, отключите старый Git auto-deploy.
 Домен должен обслуживаться одним ресурсом. Нажмите **Deploy** после настройки.
 
 ### Доступ к GHCR
@@ -106,6 +114,8 @@ Webhook вызывается методом `POST` только после ус�
 
 ### Откат
 
+Выбирайте только проверенные версии без прежних маршрутов CRM и админки.
+
 В поле **Tag** укажите `sha-<полный SHA нужного коммита>` и нажмите **Deploy**.
 Для фиксации точного содержимого можно вместо тега указать digest в поле
 **SHA256 Digest**. Для новых сборок ветки верните тег `main`.
@@ -116,7 +126,7 @@ Webhook вызывается методом `POST` только после ус�
 Coolify может запускать его как Docker Compose без сборки на сервере. Настройте
 домен для сервиса `app` и внутреннего порта `3000`. Healthcheck наследуется из образа.
 
-Ручной запуск с заполненным `.env`:
+Для ручного запуска выполните
 
 ```bash
 docker compose up -d
@@ -131,7 +141,7 @@ docker compose up -d
 docker build --target runner \
   --build-arg NEXT_PUBLIC_YANDEX_METRICA_ID= \
   --tag state51:local .
-docker run --rm --env-file .env --publish 3000:3000 state51:local
+docker run --rm --publish 127.0.0.1:3000:3000 state51:local
 ```
 
 Для всех стадий задан глобальный `ARG NODE_IMAGE` со значением
@@ -149,8 +159,12 @@ docker run --rm --env-file .env --publish 3000:3000 state51:local
 npm run lint
 npm run typecheck
 NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 npm run build
+npm run test:security
 npm run audit
 ```
 
-Результаты обновления и оставшиеся риски описаны в
-[аудите от 10 ноября 2026](docs/security-audit-2026-11-10.md).
+Перед `test:security` соберите актуальную версию. Тест проверяет доступные
+маршруты, заголовки, внешние ссылки и обработку старых приглашений на
+локальном сервере с фиктивными ключами. Он не обращается к CRM.
+
+История проверок — [аудит от 10 ноября 2026](docs/security-audit-2026-11-10.md).

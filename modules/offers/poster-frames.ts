@@ -1,23 +1,18 @@
-import type { PosterTopFrame } from './types'
+import type { StaticImageData } from 'next/image'
+import haircut from '@/public/brand51/client/haircut-framed.webp'
+import comfort from '@/public/brand51/client/comfort-framed.webp'
+import kids from '@/public/brand51/client/kids.webp'
+import shave from '@/public/brand51/client/shave-framed.webp'
+import wax from '@/public/brand51/client/wax-framed.webp'
+import beard from '@/public/brand51/client/beard-shape.webp'
+import type { OfferCardContent } from './types'
 
-// Coordinates and colours are sampled from the existing printed side borders.
-const squareFrame = { left: 13, right: 1242, thickness: 17 }
-
-export const promotionTopFrames = {
-	sons: {
-		...squareFrame, thickness: 16, color: '#e6030e', paperColor: '#f9dcac',
-	},
-	friends: {
-		...squareFrame, color: '#e52421', paperColor: '#f9e4c1',
-	},
-	'father-son': {
-		...squareFrame, color: '#e62926', paperColor: '#fae8ca',
-	},
-	'grandfather-grandson': {
-		...squareFrame, color: '#e92c25', paperColor: '#f8e6cd',
-	},
-	'other-barbershop': {
-		left: 15, right: 926, thickness: 14,
-		color: '#fa2223', paperColor: '#fbf0d8',
-	},
-} satisfies Record<string, PosterTopFrame>
+// These crops show only the illustrations, without the slogans and old offer text.
+export const posterFrames = {
+	haircut: { src: haircut, crop: 'w-[159%] -translate-x-[33%] -translate-y-[15%]' },
+	comfort: { src: comfort, crop: 'w-[218%] -translate-x-[47%] -translate-y-[5%]' },
+	kids: { src: kids, crop: 'w-[152%] -translate-x-[30%] -translate-y-[6%]' },
+	shave: { src: shave, crop: 'w-[165%] -translate-x-[35%] -translate-y-[11%]' },
+	wax: { src: wax, crop: 'w-[193%] -translate-x-[28%] -translate-y-[15%]' },
+	beard: { src: beard, crop: 'w-[187%] -translate-x-[42%] -translate-y-[7%]' },
+} satisfies Record<OfferCardContent['illustration'], { src: StaticImageData; crop: string }>

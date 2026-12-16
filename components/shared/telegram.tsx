@@ -23,11 +23,11 @@ export function Telegram({ className }: Props) {
 						<Send className={styles.plane} strokeWidth={1.5} aria-hidden='true' />
 					</div>
 					<p className={styles.description}>
-						Акции, новости, работы и живой вайб барбершопа — всё в одном месте.
+						Новости барбершопа, фотографии стрижек и изменения в расписании.
 					</p>
 				</div>
 				<Badge variant='stamp' className={styles.topics}>
-					Новости / Акции / Контент
+					Новости и работы
 				</Badge>
 				<div className={styles.artwork}>
 					<Image

@@ -8,11 +8,5 @@ services:
       NEXT_TELEMETRY_DISABLED: "1"
       HOSTNAME: 0.0.0.0
       PORT: 3000
-      YC_PARTNER_TOKEN: ${YC_PARTNER_TOKEN:?YC_PARTNER_TOKEN is required}
-      YC_USER_TOKEN: ${YC_USER_TOKEN:?YC_USER_TOKEN is required}
-      YC_COMPANY_ID: ${YC_COMPANY_ID:?YC_COMPANY_ID is required}
-      YC_GROUP_ID: ${YC_GROUP_ID:?YC_GROUP_ID is required}
-      YC_ADMIN_LOGIN: ${YC_ADMIN_LOGIN:?YC_ADMIN_LOGIN is required}
-      YC_ADMIN_PASSWORD: ${YC_ADMIN_PASSWORD:?YC_ADMIN_PASSWORD is required}
     expose:
       - "3000"

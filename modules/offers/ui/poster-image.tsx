@@ -1,50 +1,17 @@
 import Image from 'next/image'
-import type { PosterAsset, PosterTopFrame } from '../types'
+import { posterFrames } from '../poster-frames'
+import type { OfferCardContent } from '../types'
 
-function TopFrame({ frame, width }: { frame: PosterTopFrame; width: number }) {
-	const margin = 8
-	const height = margin + frame.thickness
-	const halfStroke = frame.thickness / 2
-	const left = frame.left + halfStroke
-	const right = frame.right - halfStroke
-	const top = margin + halfStroke
-	// Bridge only the blank ends of the existing side borders, outside the artwork.
-	const join = height + 12
-
+export function PosterImage({ illustration }: Pick<OfferCardContent, 'illustration'>) {
+	const { src, crop } = posterFrames[illustration]
 	return (
-		<svg
-			aria-hidden='true'
-			focusable='false'
-			width={width}
-			height={height}
-			viewBox={`0 0 ${width} ${height}`}
-			className='pointer-events-none relative block h-auto w-full overflow-visible'
-			data-poster-top-frame
-		>
-			<rect width={width} height={height} fill={frame.paperColor} />
-			<path
-				d={`M ${left} ${join} V ${top} H ${right} V ${join}`}
-				fill='none'
-				stroke={frame.color}
-				strokeWidth={frame.thickness}
-			/>
-		</svg>
-	)
-}
-
-export function PosterImage({ poster }: { poster: PosterAsset }) {
-	return (
-		<>
-			{poster.topFrame && <TopFrame frame={poster.topFrame} width={poster.width} />}
+		<div className='aspect-[4/3] w-full shrink-0 overflow-hidden border-b-4 border-primary'>
 			<Image
-				src={poster.src}
-				alt={poster.alt}
-				width={poster.width}
-				height={poster.height}
-				sizes='(min-width: 1152px) 357px, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, calc(100vw - 32px)'
-				className='block h-auto w-full rounded-none'
-				loading='lazy'
+				src={src}
+				alt=''
+				sizes='(min-width: 1152px) 640px, (min-width: 1024px) 57vw, (min-width: 768px) 85vw, 170vw'
+				className={`block h-auto max-w-none ${crop}`}
 			/>
-		</>
+		</div>
 	)
 }
