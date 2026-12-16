@@ -22,6 +22,11 @@ export const metadata: Metadata = {
 	title: 'Барбершоп «Штат 51» | Новое Шигалеево, Царёво',
 	description: salonDescription,
 	icons: { icon: '/logo.png' },
+	verification: {
+		other: {
+			'business-profile-verification': '4Lt7bdDf4acd2xzZjsrgwADT5zeOqvbq_8BnpaPx49k',
+		},
+	},
 }
 
 export default function RootLayout({
